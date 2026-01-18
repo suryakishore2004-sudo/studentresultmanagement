@@ -1,0 +1,227 @@
+/* ===== Reset and Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+body {
+  background-color: #f9fbfd;
+  color: #333;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(to right, #0d6efd, #0b5ed7);
+  color: #fff;
+  padding: 16px 24px;
+  font-size: 22px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header a {
+  color: #fff;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  background: #1e293b;
+  color: #fff;
+  width: 250px;
+  padding: 24px 16px;
+  min-height: 100vh;
+  position: fixed; /* UPDATED */
+  left: 0;
+  top: 0;
+  box-shadow: 2px 0 6px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease; /* UPDATED */
+  z-index: 1000;
+}
+
+.sidebar.hide {
+  transform: translateX(-100%);
+}
+
+.sidebar h4 {
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px 14px;
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.sidebar a:hover {
+  background-color: #334155;
+  color: #fff;
+}
+
+/* ===== Layout ===== */
+.container-flex {
+  display: flex;
+  min-height: 100vh;
+}
+
+main {
+  padding: 24px;
+  flex-grow: 1;
+  background: #f1f5f9;
+  overflow-x: auto;
+  margin-left: 250px; /* UPDATED */
+  transition: margin-left 0.3s ease;
+}
+
+/* ===== Cards & Forms ===== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+  margin-bottom: 24px;
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+form button {
+  padding: 10px 24px;
+  background-color: #0d6efd;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+form button:hover {
+  background-color: #0b5ed7;
+}
+
+/* ===== Tables ===== */
+.table-container {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.table th,
+.table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  font-size: 15px;
+}
+
+.table th {
+  background-color: #f8fafc;
+  font-weight: 600;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* ===== Alerts ===== */
+.alert {
+  padding: 12px 20px;
+  margin: 16px 0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.alert-success {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* ===== Scrollable Sidebar ===== */
+.sidebar-scrollable {
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+/* ================= MOBILE SLIDING SIDEBAR ================= */
+@media (max-width: 768px) {
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  main {
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
+  }
+}
+
+/* ===== Extra Responsive Enhancements (UNCHANGED) ===== */
+@media (min-width: 1200px) {
+  main {
+    padding: 32px 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+}
